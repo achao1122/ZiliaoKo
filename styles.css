@@ -87,7 +87,29 @@ button, input { font: inherit; }
 .site-link:hover { transform: translateY(-1px); border-color: var(--accent); }
 .site-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 17px; font-weight: 650; }
 .site-arrow { color: var(--accent); font-size: 17px; font-weight: 800; }
-.site-link.long-pressing { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, #14141f); }
+.site-link {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.site-link:active {
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,.07),
+    color-mix(in srgb, var(--accent) 6%, transparent)
+  );
+  transform: none;
+}
+
+.site-link.long-pressing {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, #14141f);
+  transform: none;
+  outline: none;
+}
 .empty-state { color: #858797; font-size: 14px; text-align: center; padding: 25px 8px; }
 .add-button {
   flex: 0 0 57px; height: 57px; margin: 0 15px 18px;
