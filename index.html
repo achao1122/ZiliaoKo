@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d15">
+  <title>18Ziliao</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">18</div>
+      <div class="brand-name">18Ziliao</div>
+    </header>
+    <main class="main-content">
+      <section class="categories" id="categories" aria-label="网站分类"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="addBackdrop" hidden>
+    <section class="modal add-modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <div class="modal-accent"></div>
+      <h2 id="addTitle">添加网站</h2>
+      <form id="addForm" novalidate>
+        <label for="siteName">网站名</label>
+        <input id="siteName" name="siteName" type="text" placeholder="输入网站名" maxlength="100" autocomplete="off">
+        <label for="siteUrl">网址</label>
+        <input id="siteUrl" name="siteUrl" type="url" placeholder="https://example.com" autocomplete="url">
+        <p class="error-message" id="errorMessage" role="alert"></p>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" id="cancelAdd">取消</button>
+          <button class="button button-primary" type="submit">✓　确认添加</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="deleteBackdrop" hidden>
+    <section class="modal delete-modal" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <div class="delete-symbol">!</div>
+      <h2 id="deleteTitle">确认删除这个网站？</h2>
+      <p class="delete-copy" id="deleteCopy">删除后将从当前分类中移除。</p>
+      <div class="modal-actions">
+        <button class="button button-secondary" type="button" id="cancelDelete">再想想</button>
+        <button class="button button-danger" type="button" id="confirmDelete">确认删除</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">添加成功</div>
+  <script src="app.js"></script>
+</body>
+</html>
